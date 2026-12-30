@@ -1,0 +1,22 @@
+name: Unpack site
+on:
+  push:
+    paths:
+      - finderkidsacademy-site.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack website
+        run: |
+          unzip -o finderkidsacademy-site.zip
+          rm finderkidsacademy-site.zip
+          git config user.name "finderkidsacademy"
+          git config user.email "finderkidsacademy@gmail.com"
+          git add -A
+          git commit -m "Publish Finder Kids Academy website"
+          git push
